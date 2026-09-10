@@ -1,0 +1,47 @@
+{
+  "name": "venom-bot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@whiskeysockets/baileys": "^6.7.24",
+    "acrcloud": "^1.4.0",
+    "awesome-phonenumber": "^7.8.0",
+    "axios": "^1.19.0",
+    "boxen": "^8.0.1",
+    "cfonts": "^3.3.1",
+    "chalk": "^6.0.0",
+    "cheerio": "^1.2.0",
+    "figlet": "^1.11.4",
+    "file-type": "^22.0.2",
+    "formdata-node": "^6.0.3",
+    "google-libphonenumber": "^3.2.46",
+    "gradient-string": "^3.0.0",
+    "jimp": "^0.16.13",
+    "lodash": "^4.18.1",
+    "lowdb": "^7.0.1",
+    "moment-timezone": "^0.6.3",
+    "node-cache": "^5.1.2",
+    "node-fetch": "^3.3.2",
+    "node-webpmux": "^3.2.1",
+    "performance-now": "^2.1.0",
+    "readline-sync": "^1.4.10",
+    "ruhend-scraper": "^10.0.3",
+    "syntax-error": "^1.4.0",
+    "ws": "^8.21.3",
+    "yargs": "^18.1.0",
+    "yt-search": "^2.13.1"
+  },
+  "allowScripts": {
+    "@whiskeysockets/baileys@6.7.24": true,
+    "protobufjs@7.6.5": true
+  }
+}
