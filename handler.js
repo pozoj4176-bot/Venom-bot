@@ -252,7 +252,9 @@ let _user = global.db.data && global.db.data.users && global.db.data.users[m.sen
 
 const detectwhat = m.sender.includes('@lid') ? '@lid' : '@s.whatsapp.net';
 let isROwner = [...global.owner.map(([number]) => number)].map(v => v.replace(/[^0-9]/g, '') + detectwhat).includes(m.sender)
-let isOwner = isROwner || m.fromMe
+let extraOwners = global.db.data.settings[this.user.jid]?.extraOwners || []
+let isOwner = isROwner || m.fromMe || extraOwners.includes(m.sender)
+if (global.db.data.settings[this.user.jid]?.venomOff && !isOwner) return
 const isMods = isOwner || global.mods.map(v => v.replace(/[^0-9]/g, '') + detectwhat).includes(m.sender)
 //const isPrems = isROwner || global.prems.map(v => v.replace(/[^0-9]/g, '') + detectwhat).includes(m.sender)
 const isPrems = isROwner || global.db.data.users[m.sender].premiumTime > 0
@@ -292,7 +294,7 @@ const participants = m.isGroup ? (groupMetadata.participants || []) : []
 if (!isROwner && m.isGroup) {
   const realJid = (participants.find(p => p.id === m.sender || p.lid === m.sender) || {}).jid;
   if (realJid) isROwner = global.owner.map(([number]) => number.replace(/[^0-9]/g, '') + '@s.whatsapp.net').includes(realJid);
-  isOwner = isROwner || m.fromMe;
+  isOwner = isROwner || m.fromMe || extraOwners.includes(m.sender);
 }
 const user = participants.find(p => p.id === senderLid || p.id === senderJid) || {}
 const bot = participants.find(p => p.id === botLid || p.id === botJid) || {}
@@ -394,7 +396,7 @@ continue
   console.log('CHECK SENDER:', m.sender)
   const cdNow = Date.now()
   const cdLast = global.cooldowns.get(m.sender)
-  const CD_MS = 5000
+  const CD_MS = 0
   if (cdLast && (cdNow - cdLast) < CD_MS) {
     const cdRestante = ((CD_MS - (cdNow - cdLast)) / 1000).toFixed(1)
     m.reply(`⏳ Espera ${cdRestante}s antes de usar otro comando.`)
@@ -437,7 +439,7 @@ if (plugin.rowner && plugin.owner && !(isROwner || isOwner)) {
 fail('owner', m, this)
 continue
 }
-if (plugin.rowner && !isROwner) { 
+if (plugin.rowner && !(isROwner || isOwner)) { 
 fail('rowner', m, this)
 continue
 }

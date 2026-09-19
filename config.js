@@ -8,10 +8,9 @@ import axios from 'axios'
 import moment from 'moment-timezone' 
 
 // ⚙️ PROPIETARIO Y STAFF
-global.owner = [
-['18298921615', '🔰 Creador 🔰', true],
-['18296361171', '🔰 Creador 🔰', true],
-];
+global.owner = (process.env.OWNER_NUMBERS || '')
+  .split(',')
+  .map(n => [n.trim(), '🔰 Creador 🔰', true]);
 
 global.mods = ['50433191934'];
 global.suittag = ['50433191934'];

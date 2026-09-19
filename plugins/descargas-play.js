@@ -1,14 +1,13 @@
-
 import { exec } from "child_process";
 import { promisify } from "util";
 import fs from "fs";
 import path from "path";
 import { toPTT } from '../lib/converter.js'
+import { getCachedVoiceNote, setCachedVoiceNote, extractVideoId } from '../lib/audioCache.js'
 
 const execPromise = promisify(exec);
 
 const TMP_DIR = "/data/data/com.termux/files/home/Venom-bot/tmp";
-
 if (!fs.existsSync(TMP_DIR)) {
   fs.mkdirSync(TMP_DIR, { recursive: true });
 }
@@ -21,9 +20,8 @@ const handler = async (m, { conn, text, command }) => {
   }
 
   let outputFile;
-
   try {
-    const searchCmd = `yt-dlp --dump-json --skip-download --playlist-items 1 --extractor-args "youtube:player_client=android" "ytsearch1:${text}"`;
+    const searchCmd = `yt-dlp --dump-json --skip-download --playlist-items 1 --extractor-args "youtube:player_client=tv,web,android" "ytsearch1:${text}"`;
     let searchOut;
     try {
       const { stdout } = await execPromise(searchCmd, { timeout: 60000 });
@@ -34,6 +32,7 @@ const handler = async (m, { conn, text, command }) => {
     if (!searchOut || !searchOut.trim()) {
       return m.reply("*(>_<)🧃*\n No se encontró nada con ese nombre...");
     }
+
     const raw = JSON.parse(searchOut.trim().split("\n")[0]);
     const videoInfo = {
       title: raw.title,
@@ -68,29 +67,42 @@ const handler = async (m, { conn, text, command }) => {
     const safeId = Date.now() + '_' + Math.floor(Math.random() * 10000);
 
     if (["play", "yta", "ytmp3"].includes(command)) {
-      outputFile = path.join(TMP_DIR, `${safeId}.mp3`);
+      const videoId = extractVideoId(url);
+      let pttBuffer = videoId ? getCachedVoiceNote(videoId) : null;
 
-      const cmd = `yt-dlp -x --audio-format mp3 --cookies "${process.env.HOME}/Venom-bot/cookies.txt" --extractor-args "youtube:player_client=android" -o "${outputFile}" "${url}"`;
-      await execPromise(cmd, { timeout: 300000 });
+      if (pttBuffer) {
+        console.log('[AUDIO CACHE] hit:', videoId);
+      } else {
+        const outputTemplate = path.join(TMP_DIR, `${safeId}.%(ext)s`);
+        const cmd = `yt-dlp -f "best[ext=mp4]/best" --no-part --no-continue --extractor-args "youtube:player_client=tv,web,android" -o "${outputTemplate}" "${url}"`;
+        await execPromise(cmd, { timeout: 300000 });
 
-      if (!fs.existsSync(outputFile)) {
-        return m.reply("❌ La descarga de audio falló. Puede que el video no esté disponible.");
+        const downloaded = fs.readdirSync(TMP_DIR).find(f => f.startsWith(`${safeId}.`));
+        if (!downloaded) {
+          return m.reply("❌ La descarga de audio falló. Puede que el video no esté disponible.");
+        }
+        outputFile = path.join(TMP_DIR, downloaded);
+        const ext = path.extname(downloaded).slice(1);
+
+        const { data } = await toPTT(fs.readFileSync(outputFile), ext);
+        pttBuffer = data;
+
+        if (videoId) setCachedVoiceNote(videoId, pttBuffer);
       }
 
-      const { data: pttBuffer } = await toPTT(fs.readFileSync(outputFile), 'mp3')
       await conn.sendMessage(m.chat, {
         audio: pttBuffer,
         mimetype: 'audio/ogg; codecs=opus',
         ptt: true,
       }, { quoted: m });
 
+      await m.react('✅');
       return;
     }
 
     if (["play2", "ytv", "ytmp4"].includes(command)) {
       outputFile = path.join(TMP_DIR, `${safeId}.mp4`);
-
-      const cmd = `yt-dlp -N 4 -f "best[ext=mp4]/best" --cookies "${process.env.HOME}/Venom-bot/cookies.txt" --extractor-args "youtube:player_client=android" -o "${outputFile}" "${url}"`;
+      const cmd = `yt-dlp -N 4 -f "best[ext=mp4]/best" --extractor-args "youtube:player_client=tv,web,android" -o "${outputFile}" "${url}"`;
       await execPromise(cmd, { timeout: 300000 });
 
       if (!fs.existsSync(outputFile)) {
@@ -104,11 +116,13 @@ const handler = async (m, { conn, text, command }) => {
         thumbnail: thumb,
       }, { quoted: m });
 
+      await m.react('✅');
       return;
     }
 
   } catch (error) {
-    console.error("❌ Error en .play:", error);
+    console.error("❌ Error en .play:", error.message.split("\n")[0]);
+    await m.react('❌');
     return m.reply(`⚠️ Ocurrió un error: ${error.message}`);
   } finally {
     if (outputFile && fs.existsSync(outputFile)) {

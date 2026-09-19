@@ -151,6 +151,7 @@ msgRetryCounterCache,
 msgRetryCounterMap,
 defaultQueryTimeoutMs: undefined,
 version,
+keepAliveIntervalMs: 15_000,
 }
 
 global.conn = makeWASocket(connectionOptions);
@@ -253,18 +254,18 @@ global.conn = makeWASocket(connectionOptions, {chats: oldChats})
 isInit = true
 }
 if (!isInit) {
-conn.ev.off('messages.upsert', conn.handler)
-conn.ev.off('connection.update', conn.connectionUpdate)
-conn.ev.off('creds.update', conn.credsUpdate)
+global.conn.ev.off('messages.upsert', global.conn.handler)
+global.conn.ev.off('connection.update', global.conn.connectionUpdate)
+global.conn.ev.off('creds.update', global.conn.credsUpdate)
 }
 
-conn.handler = handler.handler.bind(global.conn)
-conn.connectionUpdate = connectionUpdate.bind(global.conn)
-conn.credsUpdate = saveCreds.bind(global.conn, true)
+global.conn.handler = handler.handler.bind(global.conn)
+global.conn.connectionUpdate = connectionUpdate.bind(global.conn)
+global.conn.credsUpdate = saveCreds.bind(global.conn, true)
 
-conn.ev.on('messages.upsert', conn.handler)
-conn.ev.on('connection.update', conn.connectionUpdate)
-conn.ev.on('creds.update', conn.credsUpdate)
+global.conn.ev.on('messages.upsert', global.conn.handler)
+global.conn.ev.on('connection.update', global.conn.connectionUpdate)
+global.conn.ev.on('creds.update', global.conn.credsUpdate)
 isInit = false
 return true
 };
@@ -311,6 +312,27 @@ global.plugins = Object.fromEntries(Object.entries(global.plugins).sort(([a], [b
 Object.freeze(global.reload)
 watch(pluginFolder, global.reload)
 await global.reloadHandler()
+
+let watchdogTimer = null
+function startWatchdog() {
+if (watchdogTimer) clearInterval(watchdogTimer)
+watchdogTimer = setInterval(async () => {
+console.log(chalk.dim(`[watchdog] tick ${new Date().toLocaleTimeString()}`))
+if (!global.conn || global.stopped === 'close') return
+try {
+await Promise.race([
+global.conn.sendPresenceUpdate('available'),
+new Promise((_, reject) => setTimeout(() => reject(new Error('watchdog timeout')), 15000))
+])
+} catch (e) {
+console.log(chalk.bold.redBright('\n⚠️ Watchdog: conexión zombie detectada, forzando reconexión...'))
+await global.reloadHandler(true).catch(console.error)
+}
+}, 1 * 60 * 1000)
+}
+process.on('unhandledRejection', (reason) => console.log(chalk.redBright('[unhandledRejection]'), reason))
+process.on('uncaughtException', (err) => console.log(chalk.redBright('[uncaughtException]'), err))
+startWatchdog()
 
 async function _quickTest() {
 const test = await Promise.all([

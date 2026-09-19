@@ -1,7 +1,16 @@
 import { sticker } from '../lib/sticker.js'
-//import uploadFile from '../lib/uploadFile.js'
-//import uploadImage from '../lib/uploadImage.js'
-//import { webp2png } from '../lib/webp2mp4.js'
+import fs from 'fs'
+import path from 'path'
+
+const metaPath = path.join(process.cwd(), 'meta.json')
+function getPackname(sender) {
+  try {
+    const data = JSON.parse(fs.readFileSync(metaPath, 'utf-8'))
+    return data[sender] || 'Venom-Bot'
+  } catch {
+    return 'Venom-Bot'
+  }
+}
 
 let handler = async (m, { conn, args, usedPrefix, command }) => {
 
@@ -16,19 +25,19 @@ let img = await q.download?.()
 if (!img) return conn.reply(m.chat, `${emojis} *_La conversión ha fallado, intenta enviar primero imagen/video/gif y luego responde con el comando._*`, m, fake)
 
 try {
-stiker = await sticker(img, false, '', m.pushName || 'Anónimo')
+stiker = await sticker(img, false, args.join(' ') || m.pushName || getPackname(m.sender), '')
 } catch (e) {
-console.error(e)
+    console.error("❌ Error al crear sticker:", e.stderr || e.message)
 stiker = false
 }
 } else if (args[0]) {
-if (isUrl(args[0])) stiker = await sticker(false, args[0], '', m.pushName || 'Anónimo')
+if (isUrl(args[0])) stiker = await sticker(false, args[0], args.slice(1).join(' ') || m.pushName || getPackname(m.sender), '')
 
 else return m.reply(`${emojis} El url es incorrecto`)
 
 }
 } catch (e) {
-console.error(e)
+    console.error("❌ Error al crear sticker:", e.stderr || e.message)
 if (!stiker) stiker = false
 } finally {
 if (stiker) conn.sendFile(m.chat, stiker, 'sticker.webp', ``, m, true, { quoted: m })

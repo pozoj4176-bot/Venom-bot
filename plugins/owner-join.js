@@ -14,7 +14,7 @@ let handler = async (m, { conn, text, isOwner }) => {
             m.reply(`${emojis} Me he unido exitosamente al grupo.`);
 
 
-            await conn.sendMessage(groupId, { text: '🚀 Llegó papá 😎' });
+            try { await conn.sendMessage(groupId, { text: '🕷️ Llegó Venom a poner órden 🕸️' }); } catch (e) { console.log('No se pudo enviar bienvenida (probable @lid):', e.message); }
 
         } catch (err) {
             console.error('[ERROR AL UNIRSE AL GRUPO]', err);

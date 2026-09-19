@@ -7,15 +7,15 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     const msm = '❌'
 
     const args = text.split('|').map(v => v.trim());
-    if (args.length < 3) {
+    if (args.length < 5) {
         return m.reply(`${emoji} Uso: ${usedPrefix + command} link | mensaje | cantidad\n\nEjemplo:\n${usedPrefix + command} https://chat.whatsapp.com/ABC | Hola | 3`)
     }
 
     const [groupLink, message, countStr] = args;
-    const count = parseInt(countStr, 10);
+    const count = parseInt(countStr, 5);
 
     if (!groupLink.includes('chat.whatsapp.com/')) return m.reply(`${emoji2} Link inválido`)
-    if (isNaN(count) || count <= 0 || count > 5) return m.reply(`${emoji2} Máximo 5 mensajes para evitar ban`)
+    if (isNaN(count) || count <= 0 || count > 10) return m.reply(`${emoji2} Máximo 5 mensajes para evitar ban`)
 
     try {
         const code = groupLink.split('chat.whatsapp.com/')[1].split('?')[0];

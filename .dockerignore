@@ -1,0 +1,6 @@
+node_modules
+bot.log
+cache_audio
+tmp
+*.log
+session_backup_*

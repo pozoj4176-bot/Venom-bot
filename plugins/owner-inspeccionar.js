@@ -167,7 +167,7 @@ break
 
 // Seguir un canal de WhatsApp 
 case isCommand2:
-if (!isOwner || !isROwner) return await conn.reply(m.chat, `${emojis} No tienes permiso para usar este comando.`, m)
+if (!isOwner) return await conn.reply(m.chat, `${emojis} No tienes permiso para usar este comando.`, m)
 ch
 if (!text) return await conn.reply(m.chat, `${emojis} Ingrese el ID o enlace de un canal de WhatsApp que quiere que el bot siga.\n\nPuede obtener el ID usando el comando:\n${usedPrefix}superinspect enlace${txtBotAdminCh}`, m)
 if (text.includes("@newsletter")) {
@@ -186,7 +186,7 @@ break
 
 // Dejar de seguir un canal de WhatsApp 
 case isCommand3:
-if (!isOwner || !isROwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
+if (!isOwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
 ch
 if (!text) return await conn.reply(m.chat, `${emojis} Ingrese el ID o enlace de un canal de WhatsApp que quiere que el bot deje de seguir.\n\nPuede obtener el ID usando el comando:\n${usedPrefix}superinspect enlace${txtBotAdminCh}`, m)
 if (text.includes("@newsletter")) {
@@ -205,7 +205,7 @@ break
 
 // Silenciar un canal de WhatsApp 
 case isCommand4:
-if (!isOwner || !isROwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
+if (!isOwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
 ch
 if (!text) return await conn.reply(m.chat, `${emojis} Ingrese el ID o enlace de un canal de WhatsApp que quiere que el bot silencie las actualizaciones.\n\nPuede obtener el ID usando el comando:\n*${usedPrefix}superinspect enlace${txtBotAdminCh}`, m)
 if (text.includes("@newsletter")) {
@@ -224,7 +224,7 @@ break
 
 // Dejar de sileciar un canal de WhatsApp 
 case isCommand5:
-if (!isOwner || !isROwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
+if (!isOwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
 ch
 if (!text) return await conn.reply(m.chat, `${emoji} Ingrese el ID o enlace de un canal de WhatsApp que quiere que el bot active las actualizaciones.\n\nPuede obtener el ID usando el comando:\n*${usedPrefix}superinspect* enlace${txtBotAdminCh}`, m)
 if (text.includes("@newsletter")) {
@@ -243,7 +243,7 @@ break
 
 // Modificar la imagen del canal
 case isCommand6:
-if (!isOwner || !isROwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
+if (!isOwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
 if (!text) return await conn.reply(m.chat, `${emoji} Ingrese el ID o enlace de un canal de WhatsApp respondiendo a una imagen jpg/jpeg/png o agregue un enlace de imagen\n
 Respondiendo a una imagen
 *${usedPrefix + command}* 12345@newsletter
@@ -299,7 +299,7 @@ break
 
 // Eliminar la imagen del canal
 case isCommand7:
-if (!isOwner || !isROwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
+if (!isOwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
 ch
 if (!text) return await conn.reply(m.chat, `${emoji} Ingrese el ID o enlace de un canal de WhatsApp que quiere que el bot elimine la imagen del canal.\n\nPuede obtener el ID usando el comando:\n${usedPrefix}superinspect enlace${txtBotAdminCh}`, m)
 if (text.includes("@newsletter")) {
@@ -328,7 +328,7 @@ break
 
 // Recibir notificaciones de actualizaciones del canal en tiempo real
 case isCommand8:
-if (!isOwner || !isROwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
+if (!isOwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
 ch
 if (!text) return await conn.reply(m.chat, `${emoji} Ingrese el ID o enlace de un canal de WhatsApp para que el bot reciba notificaciones en tiempo real.\n\nPuede obtener el ID usando el comando:\n*${usedPrefix}superinspect enlace${txtBotAdminCh}`, m)
 if (text.includes("@newsletter")) {
@@ -347,7 +347,7 @@ break
 
 // Establece el modo de reacciones en un canal de WhatsApp 
 case isCommand9:
-if (!isOwner || !isROwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
+if (!isOwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
 ch
 if (!text) return await conn.reply(m.chat, `${emoji} Ingrese el ID o enlace de un canal de WhatsApp seguido de un espacio y la opción del modo de reacciones para el canal.
 
@@ -420,7 +420,7 @@ break
 
 // Modificar nombre del canal
 case isCommand10:
-if (!isOwner || !isROwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
+if (!isOwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
 if (!text) return await conn.reply(m.chat, `${emoji} Ingrese el ID o enlace de un canal de WhatsApp para que el bot modifique el nombre del canal.*\n\n
 *Parámetros de uso:
 *${usedPrefix + command}* \`id\` \`nombre\` 
@@ -456,7 +456,7 @@ break
 
 // Modificar la descripción del canal
 case isCommand11:
-if (!isOwner || !isROwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
+if (!isOwner) return await conn.reply(m.chat, `${emoji2} No tienes permiso para usar este comando.`, m)
 if (!text) return await conn.reply(m.chat, `${emoji} Ingrese el ID o enlace de un canal de WhatsApp para que el bot modifique la descripción del canal.\n\n
 Parámetros de uso:
 *${usedPrefix + command}* \`id\` \`descripción\` 

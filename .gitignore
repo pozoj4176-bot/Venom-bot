@@ -4,3 +4,12 @@ tmp/
 cookies.txt
 *.log
 .env
+session_backup_*/
+cache_audio/
+test-send.js
+test-sticker.js
+test.mp4
+resultado.webp
+debug-sticker-in.webp
+src/database/database.json
+src/database/database.json

@@ -68,7 +68,7 @@ export default handler
 
 
 /*import FormData from "form-data"
-import Jimp from "jimp"
+import { Jimp } from "jimp"
 const handler = async (m, {conn, usedPrefix, command}) => {
   try {    
   await m.react('⚡')

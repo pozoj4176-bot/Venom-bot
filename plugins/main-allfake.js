@@ -32,17 +32,17 @@ console.log(`Error : ${e}`)
 global.creador = 'Wa.me/50433191934'
 global.ofcbot = `Wa.me/${conn.user.jid.split('@')[0]}?text=⚡creador`
 global.asistencia = 'Wa.me/50433191934'
-global.namechannel = '⚡️𝙋𝙞𝙠𝙖𝙘𝙝𝙪-𝘽𝙤𝙩 ⚡ 𝘾𝙝𝙖𝙣𝙣𝙚𝙡'
-global.namechannel2 = '⚡️𝙋𝙞𝙠𝙖𝙘𝙝𝙪-𝘽𝙤𝙩 ⚡'
-global.namegrupo = '⚡ 𝙋𝙞𝙠𝙖𝙘𝙝𝙪-𝘽𝙤𝙩 ⚡'
-global.namecomu = '⚡️𝙋𝙞𝙠𝙖𝙘𝙝𝙪-𝘽𝙤𝙩 ⚡ 𝘾𝙤𝙢𝙪𝙣𝙞𝙩𝙮'
-global.listo = '⚡ *¡Aquí tienes lo que pediste, maestro pokémon!*'
+global.namechannel = '⚡️𝙑𝙚𝙣𝙤𝙢-𝘽𝙤𝙩 ⚡ 𝘾𝙝𝙖𝙣𝙣𝙚𝙡'
+global.namechannel2 = '⚡️𝙑𝙚𝙣𝙤𝙢-𝘽𝙤𝙩 ⚡'
+global.namegrupo = '⚡ 𝙑𝙚𝙣𝙤𝙢-𝘽𝙤𝙩 ⚡'
+global.namecomu = '⚡️𝙑𝙚𝙣𝙤𝙢-𝘽𝙤𝙩 ⚡ 𝘾𝙤𝙢𝙪𝙣𝙞𝙩𝙮'
+global.listo = '⚡ *¡Aquí tienes lo que pediste, maestro Venom!*'
 global.fotoperfil = await conn.profilePictureUrl(m.sender, 'image').catch(_ => catalogo,)
 
 // 🗞 Canal del Bot
 global.idchannel = '120363365444927738@newsletter'
 global.canalIdM = ["120363365444927738@newsletter", "120363365444927738@newsletter"]
-global.canalNombreM = ["⚡️𝙋𝙞𝙠𝙖𝙘𝙝𝙪-𝘽𝙤𝙩 ⚡ 𝘾𝙝𝙖𝙣𝙣𝙚𝙡", "⚡️𝙋𝙞𝙠𝙖𝙘𝙝𝙪-𝘽𝙤𝙩 ⚡"]
+global.canalNombreM = ["⚡️𝙑𝙚𝙣𝙤𝙢-𝘽𝙤𝙩 ⚡ 𝘾𝙝𝙖𝙣𝙣𝙚𝙡", "⚡️𝙑𝙚𝙣𝙤𝙢-𝘽𝙤𝙩 ⚡"]
 global.channelRD = await getRandomChannel()
 
 
@@ -63,16 +63,16 @@ global.done = '✅'
 global.error = '✖️'
 global.msm = '⚠️'
 
-global.emoji0 = '*⚡(≧∇≦) ピカチュウ~! 🧃*\n'
-global.emoji1 = '*⚡(o≧▽ﾟ)o ピッカ〜!! 🧃*\n'
-global.emoji2 = '*⚡(✧ω✧) ピカ!! 🧃*\n'
-global.emoji3 = '*⚡(｡♥‿♥｡) ピカチュウ！🧃*\n'
-global.emoji4 = '*⚡(˘▾˘) ピィ〜カ〜！🧃*\n'
-global.emoji5 = '*⚡ᰔᩚ ( ᜊ°-° )ᜊ ピカッ！.ᐟ .ᐟ 🧃*\n'
+global.emoji0 = '*⚡(≧∇≦) 🕷️~! 🧃*\n'
+global.emoji1 = '*⚡(o≧▽ﾟ)o 🕷️〜!! 🧃*\n'
+global.emoji2 = '*⚡(✧ω✧) 🕷️!! 🧃*\n'
+global.emoji3 = '*⚡(｡♥‿♥｡) 🕷️！🧃*\n'
+global.emoji4 = '*⚡(˘▾˘) 🕷️〜カ〜！🧃*\n'
+global.emoji5 = '*⚡ᰔᩚ ( ᜊ°-° )ᜊ 🕷️ッ！.ᐟ .ᐟ 🧃*\n'
 global.emojis = [emoji0, emoji2, emoji3, emoji4, emoji5].getRandom()
 global.emoji = [emoji0, emoji2, emoji3, emoji4, emoji5].getRandom()
 
-global.wait = '⚡ *Espera un momento entrenador...*'
+global.wait = '⚡ *Espera un momento invocador...*'
 global.waitt = global.wait
 global.waittt = global.wait
 global.waitttt = global.wait
@@ -89,7 +89,7 @@ global.botonCanal = {
           text: '✨ Pulsa el botón para unirte al canal oficial'
         }),
         footer: proto.Message.InteractiveMessage.Footer.create({
-          text: 'Pikachu Bot by Deylin'
+          text: 'Venom Bot by Deylin'
         }),
         header: proto.Message.InteractiveMessage.Header.create({
           hasMediaAttachment: false
@@ -126,12 +126,17 @@ global.redes = [canal, canal2, git, github].getRandom()
 
 //Imagen
 let category = "imagen"
-const db = './src/database/db.json'
+const db = "./src/database/db.json"
 const db_ = JSON.parse(fs.readFileSync(db))
-const random = Math.floor(Math.random() * db_.links[category].length)
-const randomlink = db_.links[category][random]
-const response = await fetch(randomlink)
-const rimg = await response.arrayBuffer()
+let rimg = null
+try {
+  const random = Math.floor(Math.random() * db_.links[category].length)
+  const randomlink = db_.links[category][random]
+  const response = await fetch(randomlink, { timeout: 5000 })
+  rimg = await response.arrayBuffer()
+} catch (e) {
+  rimg = null
+}
 global.icons = rimg
 
 //• ↳ ◜𝑻𝑰𝑬𝑴𝑷𝑶 𝑹𝑷𝑮◞ • ⚔
